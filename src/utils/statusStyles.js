@@ -13,18 +13,18 @@
 /** @type {Record<string, StatusStyleConfig>} */
 const STATUS_CONFIG = {
   Alive: {
-    dotClass: 'bg-emerald-400',
-    badgeClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+    dotClass: 'bg-emerald-500',
+    badgeClass: 'bg-emerald-500/15 text-emerald-500 border-emerald-500/30',
     label: 'Alive',
   },
   Dead: {
     dotClass: 'bg-rose-500',
-    badgeClass: 'bg-rose-500/15 text-rose-300 border-rose-500/30',
+    badgeClass: 'bg-rose-500/15 text-rose-500 border-rose-500/30',
     label: 'Dead',
   },
   unknown: {
     dotClass: 'bg-slate-400',
-    badgeClass: 'bg-slate-500/15 text-slate-300 border-slate-500/30',
+    badgeClass: 'bg-slate-500/15 text-slate-400 border-slate-500/30',
     label: 'unknown',
   },
 };

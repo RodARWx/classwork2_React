@@ -109,7 +109,7 @@ export function ApiExplorerPage() {
           onChange={(event) => setSearchTerm(event.target.value)}
           placeholder="Buscar personaje por nombre (ej. Rick, Morty)..."
           aria-label="Buscar personaje por nombre"
-          className="w-full rounded-xl border border-slate-700 bg-slate-900 py-2.5 pr-10 pl-10 text-sm text-slate-100 placeholder-slate-400 transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none"
+          className="input-control py-2.5 pr-10 pl-10 text-sm"
         />
 
         {searchTerm && (
@@ -117,7 +117,7 @@ export function ApiExplorerPage() {
             type="button"
             onClick={handleClearSearch}
             aria-label="Limpiar búsqueda"
-            className="absolute inset-y-0 right-2.5 my-auto flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg text-slate-400 transition hover:bg-slate-800 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+            className="absolute inset-y-0 right-2.5 my-auto flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg text-slate-400 transition hover:bg-blue-500/15 hover:text-blue-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -154,7 +154,10 @@ export function ApiExplorerPage() {
   );
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100">
+    <div
+      className="min-h-screen transition-colors duration-200"
+      style={{ backgroundColor: 'var(--bg-primary)', color: 'var(--text-primary)' }}
+    >
       <PageHeader
         title="Rick & Morty Explorer"
         subtitle="Módulo API REST"
@@ -165,12 +168,12 @@ export function ApiExplorerPage() {
         {error ? (
           <div
             role="alert"
-            className="mx-auto max-w-lg rounded-2xl border border-rose-500/40 bg-rose-950/30 p-6 text-center"
+            className="mx-auto max-w-lg rounded-2xl border border-rose-500/40 bg-rose-500/10 p-6 text-center"
           >
-            <p className="text-base font-semibold text-rose-200">
+            <p className="text-base font-semibold text-rose-500">
               Ocurrió un error al cargar los personajes
             </p>
-            <p className="mt-2 text-sm text-rose-300/90">{error}</p>
+            <p className="mt-2 text-sm" style={{ color: 'var(--error-text)' }}>{error}</p>
             <button
               type="button"
               onClick={handleRetry}
@@ -187,30 +190,36 @@ export function ApiExplorerPage() {
             {SKELETON_ITEMS.map((item) => (
               <div
                 key={item}
-                className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 p-4"
+                style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-color)' }}
+                className="overflow-hidden rounded-2xl border p-4"
               >
-                <div className="aspect-square w-full animate-pulse rounded-xl bg-slate-800" />
-                <div className="mt-4 h-5 w-3/4 animate-pulse rounded bg-slate-800" />
+                <div className="aspect-square w-full animate-pulse rounded-xl bg-slate-500/20" />
+                <div className="mt-4 h-5 w-3/4 animate-pulse rounded bg-slate-500/20" />
                 <div className="mt-3 flex items-center justify-between">
-                  <div className="h-5 w-20 animate-pulse rounded-full bg-slate-800" />
-                  <div className="h-4 w-16 animate-pulse rounded bg-slate-800" />
+                  <div className="h-5 w-20 animate-pulse rounded-full bg-slate-500/20" />
+                  <div className="h-4 w-16 animate-pulse rounded bg-slate-500/20" />
                 </div>
               </div>
             ))}
           </div>
         ) : characters.length === 0 ? (
-          <div className="mx-auto max-w-md rounded-2xl border border-slate-800 bg-slate-900/70 p-8 text-center">
-            <p className="text-lg font-semibold text-white">No se encontraron personajes</p>
-            <p className="mt-2 text-sm text-slate-400">
+          <div
+            style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-color)' }}
+            className="mx-auto max-w-md rounded-2xl border p-8 text-center"
+          >
+            <p className="text-lg font-semibold" style={{ color: 'var(--text-primary)' }}>
+              No se encontraron personajes
+            </p>
+            <p className="mt-2 text-sm" style={{ color: 'var(--text-secondary)' }}>
               No hay coincidencias para{' '}
-              <span className="font-medium text-slate-200">&ldquo;{debouncedQuery}&rdquo;</span>.
+              <span className="font-medium" style={{ color: 'var(--text-primary)' }}>&ldquo;{debouncedQuery}&rdquo;</span>.
               Prueba con otro nombre.
             </p>
             {searchTerm && (
               <button
                 type="button"
                 onClick={handleClearSearch}
-                className="mt-5 cursor-pointer rounded-xl border border-slate-700 bg-slate-800 px-4 py-2 text-sm font-medium text-slate-200 transition hover:bg-slate-700 hover:text-white"
+                className="btn btn-secondary mt-5"
               >
                 Limpiar búsqueda
               </button>
@@ -233,9 +242,10 @@ export function ApiExplorerPage() {
                       setSelectedCharacter(character);
                     }
                   }}
-                  className="group cursor-pointer overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 p-4 shadow-md transition-all duration-200 hover:-translate-y-1 hover:border-blue-500/60 hover:shadow-xl hover:shadow-blue-950/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                  style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-color)' }}
+                  className="group cursor-pointer overflow-hidden rounded-2xl border p-4 shadow-md transition-all duration-200 hover:-translate-y-1 hover:border-blue-500/60 hover:shadow-xl hover:shadow-blue-950/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
                 >
-                  <div className="aspect-square overflow-hidden rounded-xl bg-slate-800">
+                  <div className="aspect-square overflow-hidden rounded-xl bg-slate-800/40">
                     <img
                       src={character.image}
                       alt={character.name}
@@ -245,7 +255,10 @@ export function ApiExplorerPage() {
                   </div>
 
                   <div className="mt-4">
-                    <h2 className="truncate text-base font-bold text-white group-hover:text-blue-300">
+                    <h2
+                      className="truncate text-base font-bold group-hover:text-blue-500"
+                      style={{ color: 'var(--text-primary)' }}
+                    >
                       {character.name}
                     </h2>
 
@@ -257,7 +270,7 @@ export function ApiExplorerPage() {
                         {statusConfig.label}
                       </span>
 
-                      <span className="truncate text-xs font-medium text-slate-400">
+                      <span className="truncate text-xs font-medium" style={{ color: 'var(--text-secondary)' }}>
                         {character.species}
                       </span>
                     </div>

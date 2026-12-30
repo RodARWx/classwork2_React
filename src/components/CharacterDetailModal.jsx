@@ -62,14 +62,16 @@ export function CharacterDetailModal({ character, onClose }) {
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-3xl overflow-hidden rounded-2xl border border-slate-700/80 bg-slate-900 shadow-2xl"
+        style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-color)' }}
+        className="relative w-full max-w-3xl overflow-hidden rounded-2xl border shadow-2xl"
         onClick={(event) => event.stopPropagation()}
       >
         <button
           type="button"
           onClick={onClose}
           aria-label="Cerrar detalle del personaje"
-          className="absolute top-3 right-3 z-10 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-slate-700 bg-slate-900/90 text-slate-300 transition hover:border-blue-500/60 hover:bg-slate-800 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+          style={{ backgroundColor: 'var(--bg-card-muted)', borderColor: 'var(--border-strong)', color: 'var(--text-primary)' }}
+          className="absolute top-3 right-3 z-10 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border transition hover:border-blue-500/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -100,7 +102,8 @@ export function CharacterDetailModal({ character, onClose }) {
               <div className="mb-3 pr-8">
                 <h2
                   id="character-modal-title"
-                  className="text-2xl font-bold tracking-tight text-white"
+                  className="text-2xl font-bold tracking-tight"
+                  style={{ color: 'var(--text-primary)' }}
                 >
                   {character.name}
                 </h2>
@@ -113,56 +116,56 @@ export function CharacterDetailModal({ character, onClose }) {
               </div>
 
               <dl className="mt-4 grid grid-cols-1 gap-3 text-sm sm:grid-cols-2">
-                <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-3">
-                  <dt className="text-xs font-medium uppercase tracking-wider text-slate-400">
+                <div className="rounded-xl border p-3" style={{ backgroundColor: 'var(--bg-card-muted)', borderColor: 'var(--border-color)' }}>
+                  <dt className="text-xs font-medium uppercase tracking-wider" style={{ color: 'var(--text-secondary)' }}>
                     Especie
                   </dt>
-                  <dd className="mt-1 font-medium text-slate-100">
+                  <dd className="mt-1 font-medium" style={{ color: 'var(--text-primary)' }}>
                     {character.species || 'Desconocida'}
                   </dd>
                 </div>
 
                 {character.type && (
-                  <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-3">
-                    <dt className="text-xs font-medium uppercase tracking-wider text-slate-400">
+                  <div className="rounded-xl border p-3" style={{ backgroundColor: 'var(--bg-card-muted)', borderColor: 'var(--border-color)' }}>
+                    <dt className="text-xs font-medium uppercase tracking-wider" style={{ color: 'var(--text-secondary)' }}>
                       Tipo
                     </dt>
-                    <dd className="mt-1 font-medium text-slate-100">{character.type}</dd>
+                    <dd className="mt-1 font-medium" style={{ color: 'var(--text-primary)' }}>{character.type}</dd>
                   </div>
                 )}
 
-                <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-3">
-                  <dt className="text-xs font-medium uppercase tracking-wider text-slate-400">
+                <div className="rounded-xl border p-3" style={{ backgroundColor: 'var(--bg-card-muted)', borderColor: 'var(--border-color)' }}>
+                  <dt className="text-xs font-medium uppercase tracking-wider" style={{ color: 'var(--text-secondary)' }}>
                     Género
                   </dt>
-                  <dd className="mt-1 font-medium text-slate-100">
+                  <dd className="mt-1 font-medium" style={{ color: 'var(--text-primary)' }}>
                     {character.gender || 'Desconocido'}
                   </dd>
                 </div>
 
-                <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-3">
-                  <dt className="text-xs font-medium uppercase tracking-wider text-slate-400">
+                <div className="rounded-xl border p-3" style={{ backgroundColor: 'var(--bg-card-muted)', borderColor: 'var(--border-color)' }}>
+                  <dt className="text-xs font-medium uppercase tracking-wider" style={{ color: 'var(--text-secondary)' }}>
                     Episodios
                   </dt>
-                  <dd className="mt-1 font-medium text-blue-400">
+                  <dd className="mt-1 font-medium text-blue-500">
                     {episodeCount} {episodeCount === 1 ? 'episodio' : 'episodios'}
                   </dd>
                 </div>
 
-                <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-3 sm:col-span-2">
-                  <dt className="text-xs font-medium uppercase tracking-wider text-slate-400">
+                <div className="rounded-xl border p-3 sm:col-span-2" style={{ backgroundColor: 'var(--bg-card-muted)', borderColor: 'var(--border-color)' }}>
+                  <dt className="text-xs font-medium uppercase tracking-wider" style={{ color: 'var(--text-secondary)' }}>
                     Origen (Planeta / Dimensión)
                   </dt>
-                  <dd className="mt-1 font-medium text-slate-100">
+                  <dd className="mt-1 font-medium" style={{ color: 'var(--text-primary)' }}>
                     {character.origin?.name || 'Desconocido'}
                   </dd>
                 </div>
 
-                <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-3 sm:col-span-2">
-                  <dt className="text-xs font-medium uppercase tracking-wider text-slate-400">
+                <div className="rounded-xl border p-3 sm:col-span-2" style={{ backgroundColor: 'var(--bg-card-muted)', borderColor: 'var(--border-color)' }}>
+                  <dt className="text-xs font-medium uppercase tracking-wider" style={{ color: 'var(--text-secondary)' }}>
                     Última ubicación conocida
                   </dt>
-                  <dd className="mt-1 font-medium text-slate-100">
+                  <dd className="mt-1 font-medium" style={{ color: 'var(--text-primary)' }}>
                     {character.location?.name || 'Desconocida'}
                   </dd>
                 </div>

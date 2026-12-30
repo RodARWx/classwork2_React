@@ -8,6 +8,7 @@ import {
   LogOut,
   Plus,
 } from 'lucide-react';
+import { ThemeToggle } from '../components/ThemeToggle';
 
 const MENU_ITEMS = [
   {
@@ -59,27 +60,30 @@ export function MainViewPage({ user, onLogout }) {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.25 }}
       >
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-5">
+        <div className="flex flex-wrap items-center justify-between gap-4 pb-5" style={{ borderBottom: '1px solid var(--border-color)' }}>
           <div>
-            <span className="text-xs font-medium uppercase tracking-wider text-blue-400">
+            <span className="text-xs font-medium uppercase tracking-wider text-blue-500">
               Sesión activa: {user}
             </span>
-            <h1 className="mt-1 text-2xl font-bold tracking-tight text-white">
+            <h1 className="mt-1 text-2xl font-bold tracking-tight" style={{ color: 'var(--text-primary)' }}>
               Menú Principal
             </h1>
-            <p className="mt-1 text-sm text-slate-400">
+            <p className="mt-1 text-sm" style={{ color: 'var(--text-secondary)' }}>
               Selecciona cualquier módulo integrado para explorar su funcionamiento.
             </p>
           </div>
 
-          <button
-            type="button"
-            onClick={handleLogoutClick}
-            className="btn btn-secondary"
-          >
-            <LogOut size={16} />
-            Cerrar sesión
-          </button>
+          <div className="flex items-center gap-2.5">
+            <ThemeToggle />
+            <button
+              type="button"
+              onClick={handleLogoutClick}
+              className="btn btn-secondary"
+            >
+              <LogOut size={16} />
+              Cerrar sesión
+            </button>
+          </div>
         </div>
 
         <nav
@@ -93,17 +97,21 @@ export function MainViewPage({ user, onLogout }) {
                 key={item.id}
                 type="button"
                 onClick={() => navigate(item.route)}
-                className="group flex cursor-pointer items-center gap-4 rounded-2xl border border-slate-800 bg-slate-950/70 p-5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-500/60 hover:bg-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                style={{
+                  backgroundColor: 'var(--bg-card-muted)',
+                  borderColor: 'var(--border-color)',
+                }}
+                className="group flex cursor-pointer items-center gap-4 rounded-2xl border p-5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-500/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
               >
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-blue-500/30 bg-blue-500/10 text-blue-400 transition group-hover:bg-blue-500/20">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-blue-500/30 bg-blue-500/10 text-blue-500 transition group-hover:bg-blue-500/20">
                   <Icon size={22} />
                 </span>
 
                 <span className="flex-1">
-                  <span className="block text-base font-bold text-white group-hover:text-blue-300">
+                  <span className="block text-base font-bold group-hover:text-blue-500" style={{ color: 'var(--text-primary)' }}>
                     {item.title}
                   </span>
-                  <span className="mt-0.5 block text-xs text-slate-400">
+                  <span className="mt-0.5 block text-xs" style={{ color: 'var(--text-secondary)' }}>
                     {item.description}
                   </span>
                 </span>

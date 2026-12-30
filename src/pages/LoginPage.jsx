@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Eye, EyeOff, Lock, LogIn, User } from 'lucide-react';
+import { ThemeToggle } from '../components/ThemeToggle';
 
 function validateCredentials(username, password) {
   const errors = {};
@@ -55,20 +56,23 @@ export function LoginPage({ onLogin }) {
         transition={{ duration: 0.25 }}
       >
         <div className="mb-6">
-          <span className="inline-block rounded-full border border-blue-500/30 bg-blue-500/10 px-3 py-1 text-xs font-semibold text-blue-400">
-            Classwork 2 — React
-          </span>
-          <h1 className="mt-3 text-2xl font-bold tracking-tight text-white">
+          <div className="flex items-center justify-between gap-2">
+            <span className="inline-block rounded-full border border-blue-500/30 bg-blue-500/10 px-3 py-1 text-xs font-semibold text-blue-500">
+              Classwork 2 — React
+            </span>
+            <ThemeToggle />
+          </div>
+          <h1 className="mt-3 text-2xl font-bold tracking-tight" style={{ color: 'var(--text-primary)' }}>
             Iniciar Sesión
           </h1>
-          <p className="mt-1 text-sm text-slate-400">
+          <p className="mt-1 text-sm" style={{ color: 'var(--text-secondary)' }}>
             Accede al espacio de trabajo modular del equipo.
           </p>
         </div>
 
         <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="login-user" className="text-sm font-medium text-slate-300">
+            <label htmlFor="login-user" className="text-sm font-medium" style={{ color: 'var(--text-secondary)' }}>
               Usuario
             </label>
             <div className="relative">
@@ -100,7 +104,7 @@ export function LoginPage({ onLogin }) {
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="login-pass" className="text-sm font-medium text-slate-300">
+            <label htmlFor="login-pass" className="text-sm font-medium" style={{ color: 'var(--text-secondary)' }}>
               Contraseña
             </label>
             <div className="relative">

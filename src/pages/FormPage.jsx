@@ -6,7 +6,7 @@ import FormModule from '../components/Form/FormModule';
  */
 export function FormPage() {
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100">
+    <div className="min-h-screen transition-colors duration-200" style={{ backgroundColor: 'var(--bg-primary)', color: 'var(--text-primary)' }}>
       <PageHeader
         title="Formulario Validado"
         subtitle="Zod + React Hook Form / Formik"

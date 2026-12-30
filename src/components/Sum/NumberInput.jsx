@@ -4,7 +4,7 @@
 export default function NumberInput({ id, label, value, onChange, placeholder }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className="text-sm font-medium text-slate-300">
+      <label htmlFor={id} className="text-sm font-medium" style={{ color: 'var(--text-secondary)' }}>
         {label}
       </label>
       <input

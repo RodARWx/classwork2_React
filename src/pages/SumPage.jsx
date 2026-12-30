@@ -63,7 +63,7 @@ export function SumPage() {
     numberA === '' && numberB === '' && result === null && error === '';
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100">
+    <div className="min-h-screen transition-colors duration-200" style={{ backgroundColor: 'var(--bg-primary)', color: 'var(--text-primary)' }}>
       <PageHeader title="Sum Calculator" subtitle="Módulo de Suma Controlada" />
 
       <main className="mx-auto flex max-w-2xl px-4 py-10 sm:px-6">
@@ -75,10 +75,10 @@ export function SumPage() {
           transition={{ duration: 0.25 }}
         >
           <header className="mb-6">
-            <h2 id="sum-title" className="text-xl font-bold text-white">
+            <h2 id="sum-title" className="text-xl font-bold" style={{ color: 'var(--text-primary)' }}>
               Calculadora de Suma
             </h2>
-            <p className="mt-1 text-sm text-slate-400">
+            <p className="mt-1 text-sm" style={{ color: 'var(--text-secondary)' }}>
               Ingresa dos números para calcular su suma de forma reactiva.
             </p>
           </header>

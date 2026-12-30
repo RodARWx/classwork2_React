@@ -188,11 +188,8 @@ function FormFields({
                 >
                   <input
                     type="radio"
-                    name="experience"
                     value={opt.value}
-                    checked={checked}
-                    onChange={getFieldProps('experience').onChange}
-                    onBlur={getFieldProps('experience').onBlur}
+                    {...getFieldProps('experience', { type: 'radio', optionValue: opt.value })}
                   />
                   {opt.label}
                 </label>
@@ -243,11 +240,10 @@ function FormFields({
         </div>
 
         <div className="field-group full-width">
-          <label className="option-pill" style={{ width: 'fit-content' }}>
+          <label className={`option-pill ${values.acceptTerms ? 'selected' : ''}`} style={{ width: 'fit-content' }}>
             <input
               type="checkbox"
-              checked={Boolean(values.acceptTerms)}
-              onChange={getFieldProps('acceptTerms', true).onChange}
+              {...getFieldProps('acceptTerms', { type: 'checkbox' })}
             />
             Acepto la validación de datos antes de enviar al servidor
           </label>
@@ -360,13 +356,30 @@ function FormikView({ onBackendSuccess }) {
         errors={formik.errors}
         touched={touchedMap}
         isSubmitting={formik.isSubmitting}
-        getFieldProps={(name, isCheckbox) => ({
-          name,
-          value: formik.values[name],
-          checked: isCheckbox ? Boolean(formik.values[name]) : undefined,
-          onChange: formik.handleChange,
-          onBlur: formik.handleBlur,
-        })}
+        getFieldProps={(name, options = {}) => {
+          if (options.type === 'radio') {
+            return {
+              name,
+              checked: formik.values[name] === options.optionValue,
+              onChange: formik.handleChange,
+              onBlur: formik.handleBlur,
+            };
+          }
+          if (options.type === 'checkbox') {
+            return {
+              name,
+              checked: Boolean(formik.values[name]),
+              onChange: formik.handleChange,
+              onBlur: formik.handleBlur,
+            };
+          }
+          return {
+            name,
+            value: formik.values[name],
+            onChange: formik.handleChange,
+            onBlur: formik.handleBlur,
+          };
+        }}
         onSkillToggle={handleSkillToggle}
         onReset={() => formik.resetForm()}
       />
