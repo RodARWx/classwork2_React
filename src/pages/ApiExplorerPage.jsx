@@ -6,6 +6,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { CharacterDetailModal } from '../components/CharacterDetailModal';
+import { PageHeader } from '../components/PageHeader';
 import { useDebounce } from '../hooks/useDebounce';
 import { fetchCharacters } from '../services/rickAndMortyApi';
 import { getStatusConfig } from '../utils/statusStyles';
@@ -27,9 +28,9 @@ const SKELETON_ITEMS = Array.from({ length: 8 }, (_, index) => index);
  * @param {{ onBack?: () => void }} props Optional callback used by the "Volver al Menú" button.
  * @returns {JSX.Element} The rendered API Explorer page.
  */
-export function ApiExplorerPage({ onBack }) {
+export function ApiExplorerPage() {
   const [searchTerm, setSearchTerm] = useState('');
-  const debouncedQuery = useDebounce(searchTerm, 3000);
+  const debouncedQuery = useDebounce(searchTerm, 500);
 
   const [characters, setCharacters] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -83,107 +84,82 @@ export function ApiExplorerPage({ onBack }) {
     setSelectedCharacter(null);
   }, []);
 
+  const searchSlot = (
+    <div className="w-full lg:w-96">
+      <div className="relative">
+        <span className="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-slate-400">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="h-4 w-4"
+          >
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+        </span>
+
+        <input
+          type="text"
+          value={searchTerm}
+          onChange={(event) => setSearchTerm(event.target.value)}
+          placeholder="Buscar personaje por nombre (ej. Rick, Morty)..."
+          aria-label="Buscar personaje por nombre"
+          className="w-full rounded-xl border border-slate-700 bg-slate-900 py-2.5 pr-10 pl-10 text-sm text-slate-100 placeholder-slate-400 transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none"
+        />
+
+        {searchTerm && (
+          <button
+            type="button"
+            onClick={handleClearSearch}
+            aria-label="Limpiar búsqueda"
+            className="absolute inset-y-0 right-2.5 my-auto flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg text-slate-400 transition hover:bg-slate-800 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="h-4 w-4"
+            >
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+        )}
+      </div>
+
+      <div className="mt-1.5 flex min-h-4 items-center gap-2 text-xs text-slate-400">
+        {isDebouncing && (
+          <span className="inline-flex items-center gap-1.5 text-amber-300">
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-amber-400" />
+            Esperando 500ms para buscar...
+          </span>
+        )}
+        {!isDebouncing && isLoading && (
+          <span className="inline-flex items-center gap-1.5 text-blue-400">
+            <span className="h-3 w-3 animate-spin rounded-full border-2 border-blue-400 border-t-transparent" />
+            Cargando personajes...
+          </span>
+        )}
+      </div>
+    </div>
+  );
+
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100">
-      <header className="sticky top-0 z-30 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
-          <div className="flex items-center justify-between gap-4">
-            <button
-              type="button"
-              onClick={() => onBack?.()}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-sm font-medium text-slate-200 transition hover:border-slate-500 hover:bg-slate-800 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="h-4 w-4"
-              >
-                <path d="m15 18-6-6 6-6" />
-              </svg>
-              Volver al Menú
-            </button>
-
-            <div className="text-right lg:text-left">
-              <h1 className="text-lg font-bold tracking-tight text-white sm:text-xl">
-                Rick &amp; Morty Explorer
-              </h1>
-              <p className="text-xs text-slate-400">Módulo API REST</p>
-            </div>
-          </div>
-
-          <div className="w-full lg:max-w-md">
-            <div className="relative">
-              <span className="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-slate-400">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="h-4 w-4"
-                >
-                  <circle cx="11" cy="11" r="8" />
-                  <path d="m21 21-4.3-4.3" />
-                </svg>
-              </span>
-
-              <input
-                type="text"
-                value={searchTerm}
-                onChange={(event) => setSearchTerm(event.target.value)}
-                placeholder="Buscar personaje por nombre (ej. Rick, Morty)..."
-                aria-label="Buscar personaje por nombre"
-                className="w-full rounded-xl border border-slate-700 bg-slate-900 py-2.5 pr-10 pl-10 text-sm text-slate-100 placeholder-slate-400 transition focus:border-emerald-400 focus:ring-2 focus:ring-emerald-400/20 focus:outline-none"
-              />
-
-              {searchTerm && (
-                <button
-                  type="button"
-                  onClick={handleClearSearch}
-                  aria-label="Limpiar búsqueda"
-                  className="absolute inset-y-0 right-2.5 my-auto flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg text-slate-400 transition hover:bg-slate-800 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="h-4 w-4"
-                  >
-                    <path d="M18 6 6 18" />
-                    <path d="m6 6 12 12" />
-                  </svg>
-                </button>
-              )}
-            </div>
-
-            <div className="mt-1.5 flex min-h-4 items-center gap-2 text-xs text-slate-400">
-              {isDebouncing && (
-                <span className="inline-flex items-center gap-1.5 text-amber-300">
-                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-amber-400" />
-                  Esperando 3s para buscar...
-                </span>
-              )}
-              {!isDebouncing && isLoading && (
-                <span className="inline-flex items-center gap-1.5 text-emerald-300">
-                  <span className="h-3 w-3 animate-spin rounded-full border-2 border-emerald-400 border-t-transparent" />
-                  Cargando personajes...
-                </span>
-              )}
-            </div>
-          </div>
-        </div>
-      </header>
+      <PageHeader
+        title="Rick & Morty Explorer"
+        subtitle="Módulo API REST"
+        rightSlot={searchSlot}
+      />
 
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         {error ? (
@@ -257,7 +233,7 @@ export function ApiExplorerPage({ onBack }) {
                       setSelectedCharacter(character);
                     }
                   }}
-                  className="group cursor-pointer overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 p-4 shadow-md transition-all duration-200 hover:-translate-y-1 hover:border-emerald-500/50 hover:shadow-xl hover:shadow-emerald-950/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+                  className="group cursor-pointer overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 p-4 shadow-md transition-all duration-200 hover:-translate-y-1 hover:border-blue-500/60 hover:shadow-xl hover:shadow-blue-950/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
                 >
                   <div className="aspect-square overflow-hidden rounded-xl bg-slate-800">
                     <img
@@ -269,7 +245,7 @@ export function ApiExplorerPage({ onBack }) {
                   </div>
 
                   <div className="mt-4">
-                    <h2 className="truncate text-base font-bold text-white group-hover:text-emerald-300">
+                    <h2 className="truncate text-base font-bold text-white group-hover:text-blue-300">
                       {character.name}
                     </h2>
 

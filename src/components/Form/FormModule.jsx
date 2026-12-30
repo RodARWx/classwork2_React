@@ -399,7 +399,7 @@ export default function FormModule() {
       <div className="form-header">
         <div>
           <h2 style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <ShieldCheck size={22} color="#34d399" />
+            <ShieldCheck size={22} color="#3b82f6" />
             Formulario Validado (Pre-Backend)
           </h2>
           <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
@@ -458,7 +458,7 @@ export default function FormModule() {
             exit={{ opacity: 0, scale: 0.96 }}
             transition={{ duration: 0.25 }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#34d399', fontWeight: 600 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#60a5fa', fontWeight: 600 }}>
               <CheckCircle2 size={20} />
               <span>
                 ¡Validación exitosa y enviado al backend! ({submission.engine} • {submission.timestamp})

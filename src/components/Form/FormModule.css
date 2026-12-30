@@ -66,7 +66,7 @@
 
 .progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, #6366f1, #10b981);
+  background: linear-gradient(90deg, #2563eb, #60a5fa);
   border-radius: 999px;
 }
 
@@ -133,7 +133,7 @@
 
 .option-pill.selected {
   border-color: var(--accent-primary);
-  background: rgba(99, 102, 241, 0.16);
+  background: rgba(59, 130, 246, 0.16);
   color: #fff;
 }
 
@@ -150,8 +150,8 @@
 }
 
 .backend-result {
-  background: rgba(16, 185, 129, 0.08);
-  border: 1px solid rgba(16, 185, 129, 0.35);
+  background: rgba(59, 130, 246, 0.08);
+  border: 1px solid rgba(59, 130, 246, 0.35);
   border-radius: 14px;
   padding: 1.25rem;
 }
@@ -163,5 +163,5 @@
   border-radius: 10px;
   overflow-x: auto;
   font-size: 0.82rem;
-  color: #a7f3d0;
+  color: #bfdbfe;
 }

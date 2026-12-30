@@ -69,7 +69,7 @@ export function CharacterDetailModal({ character, onClose }) {
           type="button"
           onClick={onClose}
           aria-label="Cerrar detalle del personaje"
-          className="absolute top-3 right-3 z-10 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-slate-700 bg-slate-900/90 text-slate-300 transition hover:border-slate-500 hover:bg-slate-800 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+          className="absolute top-3 right-3 z-10 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-slate-700 bg-slate-900/90 text-slate-300 transition hover:border-blue-500/60 hover:bg-slate-800 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -144,7 +144,7 @@ export function CharacterDetailModal({ character, onClose }) {
                   <dt className="text-xs font-medium uppercase tracking-wider text-slate-400">
                     Episodios
                   </dt>
-                  <dd className="mt-1 font-medium text-emerald-300">
+                  <dd className="mt-1 font-medium text-blue-400">
                     {episodeCount} {episodeCount === 1 ? 'episodio' : 'episodios'}
                   </dd>
                 </div>

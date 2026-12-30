@@ -6,7 +6,7 @@ import {
   formatResult,
   isOperator,
   toggleSign,
-} from './calculatorEngine';
+} from '../utils/calculatorEngine';
 import HistoryPanel from './HistoryPanel';
 import UnitConverter from './UnitConverter';
 
@@ -167,7 +167,7 @@ export default function SamsungCalculator({ theme = 'dark' }) {
     handleClear,
   ]);
 
-  const greenText = isDark ? 'text-[#7cc96e]' : 'text-[#489b37]';
+  const greenText = isDark ? 'text-blue-400' : 'text-blue-600';
   const btnSurface = isDark
     ? 'bg-[#1b1b1b] text-white hover:bg-[#262626]'
     : 'bg-white text-neutral-800 shadow-sm hover:bg-neutral-100';
